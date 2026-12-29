@@ -1,0 +1,1 @@
+2026-12-23 photolysis sensitivity test: final model (non-sticky H2O2, Itx 5.53e-5) with all photolysis except H2O = OH + H scaled (mechanism isoprene_reduced_plus_v5_LAMP_J0.eqn). Inputs = copies of Input_files/ISOP_OH_RTscan_v5_final_h2o2ns_itx5p53e-5.

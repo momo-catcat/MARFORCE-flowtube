@@ -2,6 +2,7 @@
 
 import pandas as pd
 import csv
+import lzma
 from Funcs.cmd_calib5 import cmd_calib5
 import numpy as np
 
@@ -62,7 +63,8 @@ def Run_flowtube(modelparams,num_stage):
                 else:
                     c_out = c1
                 output_file = f"{modelparams.export_file_folder}R{modelparams.Rgrid}L{modelparams.Zgrid}inter_acc{modelparams.actual_acc:.0e}dt{modelparams.dt:.0e}timstep{modelparams.timesteps:.0e}itx{modelparams.Itx:.1e}{modelparams.model_mode}_Stage_{j}_endtube_profile_output.txt"
-                with open(output_file, 'w', newline='', encoding='utf-8') as f:
+                output_file += '.xz'   # 2026-12-18: written xz-compressed (lossless, ~11x smaller); read with lzma.open(..., 'rt')
+                with lzma.open(output_file, 'wt', newline='', encoding='utf-8', preset=6) as f:
                     write = csv.writer(f)
                     write.writerows(c_out)  # Write current dataset to a new file
                 print(f"Saved stage {j + 1} to {output_file}")

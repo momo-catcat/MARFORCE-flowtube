@@ -128,6 +128,14 @@ def calculate_concentrations(modelparams):
         H2O_conc_1 = [flows['H2O_1'][i] / total_flow_1[i] * H2O_conc(temperature[i], 1).SatP[0] / kB / temperature[i] / 1e6 for i in range(len(temperature))]
         O2_conc_1 = [flows['O2_1'][i] * modelparams.O2ratio / total_flow_1[i] * pressure / kB / temperature[i] / 1e6 for i in range(len(temperature))]
         modelparams.Q1, modelparams.Q2 = flows['Q1'], flows['Q2']
+        # Q2 must be the total flow through tube 2. All tube-1 gas enters tube 2 and
+        # surplus dilution gas is vented before mixing, so Q2 = sample flow. The tube-2
+        # O2/H2O/SO2/constant-species concentrations above use sample_flow, so a
+        # different Q2 would dilute tube-1 products and set the tube-2 speed inconsistently.
+        _q2_mismatch = np.abs(np.asarray(flows['Q2'], float) - total_flow_2) > 0.01 * total_flow_2
+        if np.any(_q2_mismatch):
+            print(f"WARNING: Q2 in the input file ({np.asarray(flows['Q2'])[_q2_mismatch]} sccm) differs "
+                  f"from sampleflow ({total_flow_2:.0f} sccm); Q2 should be the total tube-2 flow.")
     else:
         total_flow_1 = sum_flow if outflow_location == 'after' else flows['Q']
         H2O_conc_1 = [flows['H2O'][i] / total_flow_1[i] * H2O_conc(temperature[i], 1).SatP[0] / kB / temperature[i] / 1e6 for i in range(len(temperature))]

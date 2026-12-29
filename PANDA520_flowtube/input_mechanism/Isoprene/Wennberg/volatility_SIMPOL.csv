@@ -1,0 +1,187 @@
+Name,Formula,Smile,radical,MW,log10Cstar,groups
+CO,CO,[C-]#[O+],False,28.01,10.421,
+CO2,CO2,C(=O)=O,False,44.009,10.617,
+O3,O3,[O-][O+]=O,False,47.997,,
+H2,H2,[HH],False,2.016,,
+OH,OH,[OH],True,17.007,,
+HO2,HO2,O[O],True,33.006,,
+H2O2,H2O2,OO,False,34.014,,
+NO,NO,[N]=O,True,30.006,,
+NO2,NO2,N(=O)[O],True,46.005,,
+NO3,NO3,[N+](=O)([O-])[O],True,62.004,,
+HNO3,HNO3,[N+](=O)(O)[O-],False,63.012,,
+HCHO,CH2O,C=O,False,30.026,9.102,aldehyde:1
+HCOOH,CH2O2,O=CO,False,46.025,7.058,carboxylic_acid:1
+HMHP,CH4O3,OCOO,False,64.04,6.064,hydroperoxide:1 hydroxyl:1
+CH3OH,CH4O,CO,False,32.042,8.247,hydroxyl:1
+CH3OO,CH3O2,CO[O],True,47.033,,
+CH3OOH,CH4O2,COO,False,48.041,8.171,hydroperoxide:1
+CH3ONO2,CH3O3N,CO[N+](=O)[O-],False,77.039,8.631,nitrate:1
+CH3OONO2,CH3O4N,COO[N+](=O)[O-],False,93.038,10.942,
+SCI,CH2O2,[O-][O+]=C,False,46.025,9.288,aldehyde:1
+CH3CO3,C2H3O3,CC(=O)O[O],True,75.043,,
+CH3CO2H,C2H4O2,CC(=O)O,False,60.052,6.736,carboxylic_acid:1
+CH3CO3H,C2H4O3,CC(=O)OO,False,76.051,7.939,carbonylperoxyacid:1
+PAN,C2H3O5N,CC(=O)OO[N+](=O)[O-],False,121.048,8.283,carbonylperoxynitrate:1
+HPETHNL,C2H4O3,O=CCOO,False,76.051,6.584,hydroperoxide:1 aldehyde:1
+GLYC,C2H4O2,O=CCO,False,60.052,6.733,aldehyde:1 hydroxyl:1
+GLYX,C2H2O2,O=CC=O,False,58.036,7.602,aldehyde:2
+HCOCO,C2HO2,O=[C]C=O,True,57.028,,
+ETHLN,C2H3O4N,O=CCO[N+](=O)[O-],False,105.049,6.979,nitrate:1 aldehyde:1
+HOCH2CO3,C2H3O4,OCC(=O)O[O],True,91.042,,
+HOCH2CO2H,C2H4O3,OCC(=O)O,False,76.051,4.607,carboxylic_acid:1 hydroxyl:1
+HOCH2CO3H,C2H4O4,OCC(=O)OO,False,92.05,5.789,carbonylperoxyacid:1 hydroxyl:1
+PHAN,C2H3O6N,OCC(=O)OO[N+](=O)[O-],False,137.047,6.105,carbonylperoxynitrate:1 hydroxyl:1
+NCH2CO3,C2H2O6N,OCC(=O)O[O][N+](=O)[O-],True,136.039,,
+NCH2CO2H,C2H3O5N,O=C(CO[N+](=O)[O-])O,False,121.048,4.811,carboxylic_acid:1 nitrate:1
+NCH2CO3H,C2H3O6N,O=C(CO[N+](=O)[O-])OO,False,137.047,5.965,carbonylperoxyacid:1 nitrate:1
+PNAN,C2H2O8N2,O=C(CO[N+](=O)[O-])OO[N+](=O)[O-],False,182.044,6.231,carbonylperoxynitrate:1 nitrate:1
+HAC,C3H6O2,CC(=O)CO,False,74.079,6.801,ketone:1 hydroxyl:1
+MGLY,C3H4O2,CC(=O)C=O,False,72.063,7.672,aldehyde:1 ketone:1
+HPAC,C3H6O3,CC(=O)COO,False,90.078,6.633,hydroperoxide:1 ketone:1
+PYRAC,C3H4O3,CC(=O)C(=O)O,False,88.062,5.529,carboxylic_acid:1 ketone:1
+PROPNN,C3H5O4N,CC(=O)CO[N+](=O)[O-],False,119.076,7.009,nitrate:1 ketone:1
+MVK,C4H6O,C=CC(C)=O,False,70.091,8.466,ketone:1 C=C:1
+MVKOHOO,C4H7O4,CC(=O)C(O)CO[O],True,119.096,,
+MVK3OH4OH,C4H8O3,CC(=O)C(O)CO,False,104.105,4.278,ketone:1 hydroxyl:2
+MVK3OOH4OH,C4H8O4,CC(=O)C(CO)OO,False,120.104,4.089,hydroperoxide:1 ketone:1 hydroxyl:1
+MVK3OH4OOH,C4H8O4,CC(=O)C(O)COO,False,120.104,4.089,hydroperoxide:1 ketone:1 hydroxyl:1
+MVK3OOH4CO,C4H6O4,CC(=O)C(C=O)OO,False,118.088,4.965,hydroperoxide:1 aldehyde:1 ketone:1
+MVK3CO4OH,C4H6O3,CC(=O)C(=O)CO,False,102.089,5.567,ketone:2 hydroxyl:1
+MVK3OH4CO,C4H6O3,CC(=O)C(O)C=O,False,102.089,5.153,aldehyde:1 ketone:1 hydroxyl:1
+MVKENOL,C4H6O2,CC(=O)/C=C/O,False,86.09,6.323,ketone:1 hydroxyl:1 C=C:1
+MVK3OH4N,C4H7O5N,CC(=O)C(O)CO[N+](=O)[O-],False,149.102,4.437,nitrate:1 ketone:1 hydroxyl:1
+MVK3N4OH,C4H7O5N,CC(=O)C(CO)O[N+](=O)[O-],False,149.102,4.437,nitrate:1 ketone:1 hydroxyl:1
+MVK3OOH4N,C4H7O6N,CC(=O)C(CO[N+](=O)[O-])OO,False,165.101,4.23,hydroperoxide:1 nitrate:1 ketone:1
+MVK3CO4N,C4H5O5N,CC(=O)C(=O)CO[N+](=O)[O-],False,147.086,5.728,nitrate:1 ketone:2
+MACR,C4H6O,C=C(C)C=O,False,70.091,8.053,aldehyde:1 C=C:1
+MCROHOO,C4H7O4,CC(O[O])(CO)C=O,True,119.096,,
+MACR2OH3OH,C4H8O3,CC(O)(C=O)CO,False,104.105,3.865,aldehyde:1 hydroxyl:2
+MACR2OOH3OH,C4H8O4,CC(C=O)(CO)OO,False,120.104,3.675,hydroperoxide:1 aldehyde:1 hydroxyl:1
+MACR2OH3OOH,C4H8O4,CC(O)(C=O)COO,False,120.104,3.675,hydroperoxide:1 aldehyde:1 hydroxyl:1
+MACR2OH3CO,C4H6O3,CC(O)(C=O)C=O,False,102.089,4.74,aldehyde:2 hydroxyl:1
+MCRENOL,C4H6O2,C/C(C=O)=C/O,False,86.09,5.91,aldehyde:1 hydroxyl:1 C=C:1
+MACR2N3OH,C4H7O5N,CC(C=O)(CO)O[N+](=O)[O-],False,149.102,4.024,nitrate:1 aldehyde:1 hydroxyl:1
+MACR2OH3N,C4H7O5N,CC(O)(C=O)CO[N+](=O)[O-],False,149.102,4.024,nitrate:1 aldehyde:1 hydroxyl:1
+MACR2OOH3N,C4H7O6N,CC(C=O)(CO[N+](=O)[O-])OO,False,165.101,3.816,hydroperoxide:1 nitrate:1 aldehyde:1
+MACR1OO,C4H5O3,CC(=C)C(=O)O[O],True,101.081,,
+MACR1OH,C4H6O2,C=C(C)C(=O)O,False,86.09,5.912,carboxylic_acid:1 C=C:1
+MACR1OOH,C4H6O3,C=C(C)C(=O)OO,False,102.089,7.086,carbonylperoxyacid:1 C=C:1
+MPAN,C4H5O5N,C=C(C)C(=O)OO[N+](=O)[O-],False,147.086,7.387,carbonylperoxynitrate:1 C=C:1
+HMML,C4H6O3,CC1(CO)OC1=O,False,102.089,7.427,hydroxyl:1 ring_nonarom:1
+MACRNO2,C4H6O7N,CC(CO)(O[N+](=O)[O-])C(=O)O[O],True,180.092,,
+MACRNOH,C4H7O6N,CC(CO)(O[N+](=O)[O-])C(=O)O,False,165.101,1.839,carboxylic_acid:1 nitrate:1 hydroxyl:1
+MACRNOOH,C4H7O7N,CC(CO)(O[N+](=O)[O-])C(=O)OO,False,181.1,2.979,carbonylperoxyacid:1 nitrate:1 hydroxyl:1
+MPANHN,C4H6O9N2,CC(CO)(O[N+](=O)[O-])C(=O)OO[N+](=O)[O-],False,226.097,3.218,carbonylperoxynitrate:1 nitrate:1 hydroxyl:1
+C4HVP1,C4H7O3,CC1(CO)OC1=O,True,103.097,,
+C4HVP2,C4H7O3,CC1(CO)OC1=O,True,103.097,,
+ISOP,C5H8,C=CC(=C)C,False,68.119,8.846,C=C:2
+IHOO1,C5H9O3,OCC(C)(O[O])C=C,True,117.124,,
+IHOO4,C5H9O3,C(O)C(O[O])C(C)=C,True,117.124,,
+ISOP1CO4OOH,C5H8O3,C/C(C=O)=C/COO,False,116.116,5.35,hydroperoxide:1 aldehyde:1 C=C:1
+ISOP1OOH4CO,C5H8O3,C/C(=C/C=O)COO,False,116.116,5.35,hydroperoxide:1 aldehyde:1 C=C:1
+ISOP1CO2OOH,C5H8O3,C=CC(C)(C=O)OO,False,116.116,5.35,hydroperoxide:1 aldehyde:1 C=C:1
+ISOP3OOH4CO,C5H8O3,C=C(C)C(C=O)OO,False,116.116,5.35,hydroperoxide:1 aldehyde:1 C=C:1
+ISOP1CO4OH,C5H8O2,C/C(C=O)=C/CO,False,100.117,5.537,aldehyde:1 hydroxyl:1 C=C:1
+ISOP1OH4CO,C5H8O2,C/C(=C/C=O)CO,False,100.117,5.537,aldehyde:1 hydroxyl:1 C=C:1
+ISOP3CO4OH,C5H8O2,C=C(C)C(=O)CO,False,100.117,5.951,ketone:1 hydroxyl:1 C=C:1
+ISOP1OH2N,C5H9O4N,C=CC(C)(CO)O[N+](=O)[O-],False,147.13,4.824,nitrate:1 hydroxyl:1 C=C:1
+ISOP3N4OH,C5H9O4N,C=C(C)C(CO)O[N+](=O)[O-],False,147.13,4.824,nitrate:1 hydroxyl:1 C=C:1
+ISOP1OH4N,C5H9O4N,C/C(=C/CO[N+](=O)[O-])CO,False,147.13,4.824,nitrate:1 hydroxyl:1 C=C:1
+ISOP1N4OH,C5H9O4N,C/C(=C/CO)CO[N+](=O)[O-],False,147.13,4.824,nitrate:1 hydroxyl:1 C=C:1
+ISOP1OH2OOH,C5H10O3,C=CC(C)(CO)OO,False,118.132,4.474,hydroperoxide:1 hydroxyl:1 C=C:1
+ISOP3OOH4OH,C5H10O3,C=C(C)C(CO)OO,False,118.132,4.474,hydroperoxide:1 hydroxyl:1 C=C:1
+ISOP1OH4OOH,C5H10O3,C/C(=C/COO)CO,False,118.132,4.474,hydroperoxide:1 hydroxyl:1 C=C:1
+ISOP1OOH4OH,C5H10O3,C/C(=C/CO)COO,False,118.132,4.474,hydroperoxide:1 hydroxyl:1 C=C:1
+ICHOO,C5H9O5,OCC(=O)C(C)(CO)O[O],True,149.122,,
+IHPOO1,C5H11O6,CC(CO)(OO)C(O)CO[O],True,167.137,,
+IHPOO2,C5H11O6,CC(CO[O])(O)C(OO)CO,True,167.137,,
+IHPOO3,C5H11O6,CC(CO)(O[O])C(OO)CO,True,167.137,,
+IEPOXt,C5H10O3,C[C@]1(CO)O[C@@H]1CO,False,118.132,4.137,hydroxyl:2 ether_alicyclic:1 ring_nonarom:1
+IEPOXc,C5H10O3,C[C@]1(CO)O[C@H]1CO,False,118.132,4.137,hydroxyl:2 ether_alicyclic:1 ring_nonarom:1
+IEPOXD,C5H10O3,CC1(C(O)CO)CO1,False,118.132,4.137,hydroxyl:2 ether_alicyclic:1 ring_nonarom:1
+ICHE,C5H8O3,CC1(C=O)OC1CO,False,116.116,5.013,aldehyde:1 hydroxyl:1 ether_alicyclic:1 ring_nonarom:1
+IEPOXAOO,C5H9O5,O=CC(C)(O[O])C(O)CO,True,149.122,,
+IEPOXBOO,C5H9O5,O=CC(O[O])C(C)(O)CO,True,149.122,,
+ISOP1CO4CO,C5H6O2,C/C(C=O)=C/C=O,False,98.101,6.412,aldehyde:2 C=C:1
+HPALD1OO,C5H7O5,C=CC(C)(O[O])C(OO)=O,True,147.106,,
+HPALD2OO,C5H7O5,C(OO)(=O)C(O[O])C(C)=C,True,147.106,,
+ISOPNOO1,C5H10O7N,C(O)C(O[O])C(C)(CO)O[N+](=O)[O-],True,196.135,,
+ISOPNOO2,C5H10O7N,C(O)C(O[N+](=O)[O-])C(C)(CO)O[O],True,196.135,,
+INO2B,C5H8O5N,C(O[N+](=O)[O-])C(O[O])(C=C)C,True,162.121,,
+INO2D,C5H8O5N,C(O[N+](=O)[O-])C=(CCO[O])C,True,162.121,,
+INO,C5H8O4N,C(O[N+](=O)[O-])C=(CC[O])C,True,146.122,,
+INPB,C5H9O5N,C=CC(C)(CO[N+](=O)[O-])OO,False,163.129,4.617,hydroperoxide:1 nitrate:1 C=C:1
+INPD,C5H9O5N,C/C(=C/COO)CO[N+](=O)[O-],False,163.129,4.617,hydroperoxide:1 nitrate:1 C=C:1
+ISOP1N4CO,C5H7O4N,C/C(=C/C=O)CO[N+](=O)[O-],False,145.114,5.701,nitrate:1 aldehyde:1 C=C:1
+ISOP1CO4N,C5H7O4N,C/C(C=O)=C/CO[N+](=O)[O-],False,145.114,5.701,nitrate:1 aldehyde:1 C=C:1
+ISOP3CO4N,C5H7O4N,C=C(C)C(=O)CO[N+](=O)[O-],False,145.114,6.115,nitrate:1 ketone:1 C=C:1
+IHNB,C5H9O4N,C=CC(C)(O)CO[N+](=O)[O-],False,147.13,4.824,nitrate:1 hydroxyl:1 C=C:1
+IDN,C5H8O6N,C/C(=C/CO[N+](=O)[O-])CO[N+](=O)[O-],True,178.12,,
+IDHNBOO,C5H10O7N,C(O)C(O[O])C(CO)(C)O[N+](=O)[O-],True,196.135,,
+IDHNDOO1,C5H10O7N,C(O)C(O[O])C(CO[N+](=O)[O-])(C)O,True,196.135,,
+IDHNDOO2,C5H10O7N,C(O[N+](=O)[O-])C(O)C(CO)(C)O[O],True,196.135,,
+IHPNBOO,C5H10O8N,CC1(CO)OC1=O,True,212.134,,
+IHPNDOO,C5H10O8N,CC1(CO)OC1=O,True,212.134,,
+IHNE,C5H9O5N,CC1(CO[N+](=O)[O-])OC1CO,False,163.129,4.28,nitrate:1 hydroxyl:1 ether_alicyclic:1 ring_nonarom:1
+ICNE,C5H7O5N,CC1(CO[N+](=O)[O-])OC1C=O,False,161.113,5.158,nitrate:1 aldehyde:1 ether_alicyclic:1 ring_nonarom:1
+IHNEOO,C5H8O7N,CC1(CO)OC1=O,True,194.119,,
+ICN1OO,C5H8O7N,C(=O)C(O[O])C(CO[N+](=O)[O-])(C)O,True,194.119,,
+ICN2OO,C5H8O7N,C(O[N+](=O)[O-])C(O)C(C=O)(C)O[O],True,194.119,,
+ICN3OO,C5H8O7N,C(O[N+](=O)[O-])C(=O)C(CO)(C)O[O],True,194.119,,
+ICN4OO,C5H6O6N,C(=O)(O[O])CC(CO[N+](=O)[O-])C,True,176.104,,
+ICN5OO,C5H6O6N,C(O[N+](=O)[O-])CC(C(=O)(O[O]))C,True,176.104,,
+IDNOO,C5H9O9N,C(O)C(O[O])C(O[N+](=O)[O-])(CO[N+](=O)[O-])C,True,227.125,,
+ICHNP,C5H9O7N,CC(C=O)(O[N+](=O)[O-])C(CO)OO,False,195.127,1.219,hydroperoxide:1 nitrate:1 aldehyde:1 hydroxyl:1
+IHNDP,C5H11O8N,CC(CO[N+](=O)[O-])(OO)C(O)COO,False,213.142,0.122,hydroperoxide:2 nitrate:1 hydroxyl:1
+IDHDN,C5H10O8N,CC(CO)(O[N+](=O)[O-])C(O)CO[N+](=O)[O-],True,212.134,,
+IDHPN,C5H10O7N,CC(CO)(O[N+](=O)[O-])C(O)COO,True,196.135,,
+IDHCN,C5H9O6N,CC(CO)(O[N+](=O)[O-])C(=O)CO,False,179.128,1.847,nitrate:1 ketone:1 hydroxyl:2
+ICPDH,C5H10O5,CC(CO)(OO)C(O)C=O,False,150.13,1.102,hydroperoxide:1 aldehyde:1 hydroxyl:2
+IDHDP,C5H12O6,CC(CO)(OO)C(O)COO,False,168.145,0.016,hydroperoxide:2 hydroxyl:2
+IDHPE,C5H10O5,CC(CO)(OO)C1OC1O,False,150.13,1.757,hydroperoxide:1 hydroxyl:2 ether_alicyclic:1 ring_nonarom:1
+IHPDN,C5H10O9N2,CC(CO[N+](=O)[O-])(OO)C(O)CO[N+](=O)[O-],False,242.14,0.432,hydroperoxide:1 nitrate:2 hydroxyl:1
+ICHDN,C5H8O8N2,CC(CO)(O[N+](=O)[O-])C(=O)CO[N+](=O)[O-],False,224.125,1.947,nitrate:2 ketone:1 hydroxyl:1
+IHNPE,C5H9O7N,CC(CO[N+](=O)[O-])(OO)C1OC1O,False,195.127,1.874,hydroperoxide:1 nitrate:1 hydroxyl:1 ether_alicyclic:1 ring_nonarom:1
+IDCHP,C5H8O5,CC(C=O)(OO)C(O)C=O,False,148.114,1.98,hydroperoxide:1 aldehyde:2 hydroxyl:1
+O2,O2,O=O,False,31.998,,
+H2O,H2O,O,False,18.015,,
+HPALD1OOTRI,C5H8O6,C=CC(C)(OOO)C(OO)=O,False,164.113,4.326,as ROOH: carbonylperoxyacid:1 hydroperoxide:1 C=C:1
+HPALD2OOTRI,C5H8O6,C(OO)(=O)C(OOO)C(C)=C,False,164.113,4.326,as ROOH: carbonylperoxyacid:1 hydroperoxide:1 C=C:1
+ICHOOTRI,C5H10O6,OCC(=O)C(C)(CO)OOO,False,166.129,1.516,as ROOH: hydroperoxide:1 ketone:1 hydroxyl:2
+ICN1OOTRI,C5H9O8N,C(=O)C(OOO)C(CO[N+](=O)[O-])(C)O,False,211.126,1.219,as ROOH: hydroperoxide:1 nitrate:1 aldehyde:1 hydroxyl:1
+ICN2OOTRI,C5H9O8N,C(O[N+](=O)[O-])C(O)C(C=O)(C)OOO,False,211.126,1.219,as ROOH: hydroperoxide:1 nitrate:1 aldehyde:1 hydroxyl:1
+ICN3OOTRI,C5H9O8N,C(O[N+](=O)[O-])C(=O)C(CO)(C)OOO,False,211.126,1.633,as ROOH: hydroperoxide:1 nitrate:1 ketone:1 hydroxyl:1
+ICN4OOTRI,C5H7O7N,C(=O)(OOO)CC(CO[N+](=O)[O-])C,False,193.111,4.763,as ROOH: carbonylperoxyacid:1 nitrate:1
+ICN5OOTRI,C5H7O7N,C(O[N+](=O)[O-])CC(C(=O)(OOO))C,False,193.111,4.763,as ROOH: carbonylperoxyacid:1 nitrate:1
+IDHNBOOTRI,C5H11O8N,C(O)C(OOO)C(CO)(C)O[N+](=O)[O-],False,213.142,0.34,as ROOH: hydroperoxide:1 nitrate:1 hydroxyl:2
+IDHNDOO1TRI,C5H11O8N,C(O)C(OOO)C(CO[N+](=O)[O-])(C)O,False,213.142,0.34,as ROOH: hydroperoxide:1 nitrate:1 hydroxyl:2
+IDHNDOO2TRI,C5H11O8N,C(O[N+](=O)[O-])C(O)C(CO)(C)OOO,False,213.142,0.34,as ROOH: hydroperoxide:1 nitrate:1 hydroxyl:2
+IDNOOTRI,C5H10O10N,C(O)C(OOO)C(O[N+](=O)[O-])(CO[N+](=O)[O-])C,False,244.132,0.406,as ROOH: hydroperoxide:1 nitrate:2 hydroxyl:1
+IEPOXAOOTRI,C5H10O6,O=CC(C)(OOO)C(O)CO,False,166.129,1.102,as ROOH: hydroperoxide:1 aldehyde:1 hydroxyl:2
+IEPOXBOOTRI,C5H10O6,O=CC(OOO)C(C)(O)CO,False,166.129,1.102,as ROOH: hydroperoxide:1 aldehyde:1 hydroxyl:2
+IHOO1TRI,C5H10O4,OCC(C)(OOO)C=C,False,134.131,4.474,as ROOH: hydroperoxide:1 hydroxyl:1 C=C:1
+IHOO4TRI,C5H10O4,C(O)C(OOO)C(C)=C,False,134.131,4.474,as ROOH: hydroperoxide:1 hydroxyl:1 C=C:1
+IHPOO1TRI,C5H12O7,CC(CO)(OO)C(O)COOO,False,184.144,0.016,as ROOH: hydroperoxide:2 hydroxyl:2
+IHPOO2TRI,C5H12O7,CC(COOO)(O)C(OO)CO,False,184.144,0.016,as ROOH: hydroperoxide:2 hydroxyl:2
+IHPOO3TRI,C5H12O7,CC(CO)(OOO)C(OO)CO,False,184.144,0.016,as ROOH: hydroperoxide:2 hydroxyl:2
+INO2BTRI,C5H9O6N,C(O[N+](=O)[O-])C(OOO)(C=C)C,False,179.128,4.617,as ROOH: hydroperoxide:1 nitrate:1 C=C:1
+INO2DTRI,C5H9O6N,C(O[N+](=O)[O-])C=(CCOOO)C,False,179.128,,as ROOH: 
+ISOPNOO1TRI,C5H11O8N,C(O)C(OOO)C(C)(CO)O[N+](=O)[O-],False,213.142,0.34,as ROOH: hydroperoxide:1 nitrate:1 hydroxyl:2
+ISOPNOO2TRI,C5H11O8N,C(O)C(O[N+](=O)[O-])C(C)(CO)OOO,False,213.142,0.34,as ROOH: hydroperoxide:1 nitrate:1 hydroxyl:2
+MACR1OOTRI,C4H6O4,CC(=C)C(=O)OOO,False,118.088,7.086,as ROOH: carbonylperoxyacid:1 C=C:1
+MACRNO2TRI,C4H7O8N,CC(CO)(O[N+](=O)[O-])C(=O)OOO,False,197.099,2.979,as ROOH: carbonylperoxyacid:1 nitrate:1 hydroxyl:1
+MCROHOOTRI,C4H8O5,CC(OOO)(CO)C=O,False,136.103,3.675,as ROOH: hydroperoxide:1 aldehyde:1 hydroxyl:1
+MVKOHOOTRI,C4H8O5,CC(=O)C(O)COOO,False,136.103,4.089,as ROOH: hydroperoxide:1 ketone:1 hydroxyl:1
+PREC5O5,C5H10O2,C=CC(C)(O)CO,False,102.133,4.663,hydroxyl:2 C=C:1
+PREC5O4,C5H10O,C=CC(C)(C)O,False,86.134,6.821,hydroxyl:1 C=C:1
+C5O5RO2,C5H11O5,OCC(O[O])C(C)(O)CO,True,151.138,0.225,as ROOH: hydroperoxide:1 hydroxyl:3
+C5O4RO2,C5H11O4,OCC(O[O])C(C)(C)O,True,135.139,2.409,as ROOH: hydroperoxide:1 hydroxyl:2
+C5O5TRI,C5H12O6,OCC(OOO)C(C)(O)CO,False,168.145,0.225,as ROOH: hydroperoxide:1 hydroxyl:3
+C5O4TRI,C5H12O5,OCC(OOO)C(C)(C)O,False,152.146,2.409,as ROOH: hydroperoxide:1 hydroxyl:2
+C5O5OOH,C5H12O5,OCC(OO)C(C)(O)CO,False,152.146,0.225,hydroperoxide:1 hydroxyl:3
+C5O4OOH,C5H12O4,OCC(OO)C(C)(C)O,False,136.147,2.409,hydroperoxide:1 hydroxyl:2
+ISO1OH12O,C5H8O2,OC1OC1(C)C=C,False,100.117,6.192,hydroxyl:1 ether_alicyclic:1 C=C:1 ring_nonarom:1
+IHCPOO,C5H9O6,O=CC(C)(O[O])C(O)COO,True,165.121,0.894,as ROOH: hydroperoxide:2 aldehyde:1 hydroxyl:1
+IHCDP,C5H10O6,O=CC(C)(OO)C(O)COO,False,166.129,0.894,hydroperoxide:2 aldehyde:1 hydroxyl:1
+IHCPOOTRI,C5H10O7,O=CC(C)(OOO)C(O)COO,False,182.128,0.894,as ROOH: hydroperoxide:2 aldehyde:1 hydroxyl:1

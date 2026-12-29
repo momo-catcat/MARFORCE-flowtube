@@ -1,3 +1,4 @@
+import re
 import numpy as np
 import os
 import Funcs.eqn_pars as eqn_pars
@@ -121,6 +122,10 @@ def cmd_calib5( const_comp_conc, modelparams,Init_comp_conc, Q1, Q2, c_prev=None
         for i in modelparams.comp0:  # set [OH] at z = 0 # set [HO2] at z = 0 [oh]
             c[:, 0, modelparams.comp_namelist.index(i)] = Init_comp_conc[modelparams.comp0.index(i)]
             y[modelparams.comp_namelist.index(i)] = Init_comp_conc[modelparams.comp0.index(i)]
+    # Incoming gas composition at the inlet (z = 0), kept fixed during the run
+    # (see set_boundlay_for_ode.restore_inlet_column). Stored before any warm
+    # start / stage carry-over can overwrite the inlet column.
+    modelparams.c_inlet = c[:, 0, :].copy()
     c_box = y
     (y, H2Oi, y_mw, num_comp, Cfactor, y_indx_plot, corei, inj_indx,  nrec_steps, erf, err_mess, NOi, HO2i, NO3i, init_conc_c, modelparams) = init_conc.init_conc(modelparams.H2Oconc[0][0], comp_num, c[0, 0, :], modelparams.p, 0, modelparams.eqn_num[0], modelparams.comp0, modelparams)
 
@@ -131,15 +136,21 @@ def cmd_calib5( const_comp_conc, modelparams,Init_comp_conc, Q1, Q2, c_prev=None
 
     [rrc_calculated, erf, err_mess] = rrc_calc.rrc_calc(modelparams.H2Oconc[modelparams.number_stage][0], modelparams.TEMP, y, modelparams.p, Jlen, y[NOi], y[HO2i], y[NO3i], 0, modelparams)
 
-    for index, reaction in enumerate(modelparams.eqn_list):
-        if "itProd" in reaction:
-            modelparams.itprod_index = index
-            modelparams.rrc_calculated = rrc_calculated
-            modelparams.rrc_calculated_p = rrc_calculated.copy()
-            modelparams.rrc_calculated_p[modelparams.itprod_index] = 0
-        else:
-            modelparams.rrc_calculated = rrc_calculated
-            modelparams.rrc_calculated_p = rrc_calculated.copy()  
+    # rrc_calculated   : rate coefficients in the illuminated section
+    # rrc_calculated_p : rate coefficients downstream of the lamp (dark) —
+    #   all light-driven reactions (itProd water photolysis and SUN-scaled
+    #   photolysis) are switched off there.
+    # NOTE: an earlier version of this loop reset rrc_calculated_p to the full
+    # array for every reaction listed after the itProd line, so the zeroing
+    # never took effect when itProd was not the last reaction in the mechanism.
+    modelparams.rrc_calculated = rrc_calculated
+    modelparams.rrc_calculated_p = rrc_calculated.copy()
+    light_idx = [index for index, reaction in enumerate(modelparams.eqn_list)
+                 if 'itProd' in reaction or re.search(r'\bSUN\b', reaction)]
+    modelparams.itprod_index = light_idx
+    if light_idx:
+        modelparams.rrc_calculated_p[light_idx] = 0
+    print(f'Light-driven reactions switched off downstream of the lamp: {len(light_idx)}')
 
     ######### set constant concentration for the whole grid 
     c = set_const_comp_conc_for_1st_tube(c,modelparams)

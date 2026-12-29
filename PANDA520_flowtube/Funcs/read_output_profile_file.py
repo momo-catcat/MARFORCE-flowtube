@@ -1,9 +1,16 @@
 ###### read the output profile file as an input for the next stage ######
+import os
+import lzma
 import numpy as np
 
 
 def read_output_profile(file_path,obj):
-    with open(file_path, 'r') as f:
+    # v2.1: profile files are written xz-compressed (*_profile_output.txt.xz); both forms are read,
+    # and the .xz file is found when the uncompressed name is given
+    if not os.path.exists(file_path) and os.path.exists(file_path + '.xz'):
+        file_path = file_path + '.xz'
+    opener = lzma.open if file_path.endswith('.xz') else open
+    with opener(file_path, 'rt') as f:
         raw_lines = [line.strip() for line in f if not line.startswith('#') and line.strip()]
 
     merged_arrays = []

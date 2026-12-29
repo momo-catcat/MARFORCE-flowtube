@@ -8,6 +8,8 @@
 #
 # SUN photolysis: reactions written as SUN*k in the mechanism (e.g. SUN*5e-5 : H2O2 = OH + OH)
 # use SUN = sun_a; set sun_a = 0 to switch them off.
+# v2.1: for photolysis tied to the lamp (rates = Itx x species factor, used in paper_runs/), set
+#     sch_name = 'isoprene_reduced_plus_v5_LAMP.eqn' (sun_a then has no effect); see README section 5.5.
 # A constant 100 ppb CO background is added after calculate_concentrations().
 #
 # Continuous-source set-up = Rl/Ll/Rgridl/Zgridl set, Itx is a rate coefficient, OH not in
@@ -65,9 +67,10 @@ modelparams = SimulationParams(
     L2 = 68,                    # Length of the 2nd tube (cm)
 
     # --- OH source (continuous) and photolysis -----------------------------------------
-    Itx = 1.9e-10,              # First-order rate coefficient of H2O -> OH + H in the lamp section (s-1)
+    Itx = 5.53e-5,              # First-order rate coefficient of H2O -> OH + H in the lamp section (s-1); v2.1: value fitted
+                                # to the H2SO4 formation experiment of the 2026 study (v2.0 example: 1.9e-10, an artefact of the v2.0 inlet error)
     Qx = 20,                    # Flow (slpm) at which Itx was determined
-    sun_a = 2e5,                # Value of SUN in the mechanism (photolysis scaling); 0 = photolysis off
+    sun_a = 0,                  # Value of SUN in the mechanism (photolysis scaling); no effect with the LAMP mechanism
 
     # --- Flows ---------------------------------------------------------------------------
     sampleflow = 22.4,          # CIMS inlet flow (slpm)
@@ -101,7 +104,7 @@ modelparams = SimulationParams(
 
     # --- Chemical mechanism (input_mechanism/Isoprene/Wennberg/) ------------------------
     folder_mechaism = 'Isoprene/Wennberg',
-    sch_name = 'isoprene_reduced_plus_v5_SUNfinal.eqn',  # Wennberg reduced mechanism + H2O2 photolysis (SUN)
+    sch_name = 'isoprene_reduced_plus_v5_LAMP.eqn',  # Wennberg reduced mechanism, photolysis tied to the lamp (v2.1; SUN version: isoprene_reduced_plus_v5_SUNfinal.eqn)
     tsv_file = 'SMILE_formula.csv',     # Species SMILES table (species XML is chemical_species_custom.xml)
     flag_mech = '0',                    # '1' = MCM export, '0' = other mechanism
 
