@@ -8,6 +8,8 @@ MARFORCE-Flowtube simulates **laminar flow tubes with chemistry**: gas flows thr
 
 The model was published with our manuscript in [Atmospheric Measurement Techniques](https://amt.copernicus.org/articles/16/4461/2023/) — please cite it if you use MARFORCE-Flowtube. Parts of the chemistry parser are adapted from [PyCHAM](https://github.com/simonom/PyCHAM) (Simon O'Meara, GPL-3.0). A Matlab-based model for sulphuric acid calibration only is available at https://github.com/ceciliarighi/ACTRIS_CiGas_condensable_vapors (see [section 7](#7-outlet-concentration-mean-or-flow-weighted) for how its output differs).
 
+**Version 2.1** corrects errors in version 2.0 (inlet treatment and OH production / photolysis downstream of the lamp, which affect simulations with a continuous OH source, and the outlet average, which shifted all outlet concentrations by about 3 %); see [CHANGELOG.md](CHANGELOG.md). Results obtained with v2.0 should be recalculated. The command files that reproduce the simulations of our Br-MION2-Orbitrap / 1,2-ISOPOOH study are in `PANDA520_flowtube/paper_runs/` (see its README).
+
 Feedback is very welcome — please open an issue.
 
 ---
@@ -32,6 +34,7 @@ Feedback is very welcome — please open an issue.
 ```
 MARFORCE-flowtube/
 ├── README.md                    # this manual
+├── CHANGELOG.md                 # changes between versions (v2.1 corrects v2.0)
 ├── LICENSE                      # GNU GPL v3
 ├── environment.yml              # conda environment (recommended)
 ├── requirements.txt             # pip packages (Open Babel via conda)
@@ -40,9 +43,12 @@ MARFORCE-flowtube/
     ├── Start_SetParam_SA_calibration_ODE.py      # Example 1b: same, ODE-solver chemistry
     ├── Start_SetParam_HOI_calibration.py         # Example 2:  HOI calibration, point OH, two tube sections
     ├── Start_SetParam_Isoprene_box.py            # Example 3:  isoprene chemistry, box model
-    ├── Start_SetParam_Isoprene_continuousOH.py   # Example 4:  isoprene, continuous OH + SUN photolysis
+    ├── Start_SetParam_Isoprene_continuousOH.py   # Example 4:  isoprene, continuous OH + lamp photolysis
     ├── Start_SetParam_kinetic_test.py            # Example 5:  transport only (no chemistry) vs Gormley-Kennedy
     ├── run_flowtube_slurm.sh                     # SLURM job template
+    ├── run_Isoprene_SUN_v2.py                    # command-line runner for the isoprene flow-reactor simulations (paper_runs/)
+    ├── run_SA_refit_v2.py                        # command-line runner for the H2SO4-formation / H2O2-calibration simulations (paper_runs/)
+    ├── paper_runs/           # command files, Slurm script and README for the simulations of the 2026 study
     ├── Input_files/          # input CSVs: one row = one experiment stage
     ├── input_mechanism/      # chemical mechanisms (SA, HOI, Isoprene/Wennberg, Isoprene/MCM)
     ├── photofiles/           # MCM v3.2 absorption cross-sections / quantum yields, lamp spectrum
@@ -109,21 +115,21 @@ Each flow-tube example simulates **two experiment stages** (two rows of its inpu
 | 1b | `Start_SetParam_SA_calibration_ODE.py` | same as 1a | point | `flowtube2` (ODE) | 80 × 40 | ~0.7 min |
 | 2 | `Start_SetParam_HOI_calibration.py` | HOI calibration, 0.78 cm (41 cm) + 1.04 cm (58.5 cm) sections | point | `flowtube1` | 80 × (20 + 20) | ~3 min |
 | 3 | `Start_SetParam_Isoprene_box.py` | isoprene oxidation, chamber-like box | held constant | `box` | – | ~0.5 min |
-| 4 | `Start_SetParam_Isoprene_continuousOH.py` | isoprene oxidation, lamp section + two tubes with Y-piece, SUN photolysis, 100 ppb CO | continuous | `flowtube2` | 14 × (6 + 10 + 10) | ~4 min |
+| 4 | `Start_SetParam_Isoprene_continuousOH.py` | isoprene oxidation, lamp section + two tubes with Y-piece, lamp photolysis, 100 ppb CO | continuous | `flowtube2` | 14 × (6 + 10 + 10) | ~4 min |
 | 5 | `Start_SetParam_kinetic_test.py` | transport test: H2SO4 through a 1 m tube without chemistry, compared with Gormley–Kennedy | – | `kinetic` | 80 × 40 | ~0.5 min |
 
 \*Laptop with 10 CPU cores.
 
-**Results of the examples** (outlet concentrations, molecules cm⁻³, `final_output_method = 'mean'`):
+**Results of the examples** (v2.1; outlet concentrations, molecules cm⁻³, `final_output_method = 'mean'`):
 
 | Example | Stage 1 | Stage 2 |
 |---|---|---|
-| 1a SA, direct | H2SO4 = 6.74×10⁷, OH = 2.58×10⁶ | H2SO4 = 3.23×10⁷, OH = 1.26×10⁶ |
-| 1b SA, ODE | H2SO4 = 6.73×10⁷ | H2SO4 = 3.23×10⁷ |
-| 2 HOI | HOI = 6.76×10⁶ | HOI = 8.57×10⁶ |
+| 1a SA, direct | H2SO4 = 6.56×10⁷, OH = 2.47×10⁶ | H2SO4 = 3.14×10⁷, OH = 1.21×10⁶ |
+| 1b SA, ODE | H2SO4 = 6.56×10⁷ | H2SO4 = 3.14×10⁷ |
+| 2 HOI | HOI = 6.60×10⁶ | HOI = 8.37×10⁶ |
 | 3 Isoprene box | IDHDP = 2.80×10⁹ | – (box mode runs one stage) |
-| 4 Isoprene continuous OH | IDHDP = 2.33×10⁶, OH = 5.19×10⁸ | IDHDP = 1.27×10⁶, OH = 4.07×10⁸ |
-| 5 Transport test (`'weighted'`) | H2SO4 penetration 0.657 (Gormley–Kennedy 0.645, +1.9 %) at 22.5 slpm | 0.458 (0.449, +2.0 %) at 10 slpm |
+| 4 Isoprene continuous OH | IDHDP = 7.17×10⁵, OH = 5.17×10⁷ | IDHDP = 8.82×10⁵, OH = 7.16×10⁷ |
+| 5 Transport test (`'weighted'`) | H2SO4 penetration 0.646 (Gormley–Kennedy 0.645, +0.2 %) at 22.5 slpm | 0.452 (0.449, +0.6 %) at 10 slpm |
 
 ### 3.1 Which SA calibration example should I use? (1a vs 1b)
 
@@ -158,7 +164,7 @@ For every species the model solves the axisymmetric convection–diffusion–rea
 - **Laminar flow:** `u(r) = 2Q/(πR²) · (1 − r²/R²)` (Poiseuille profile; `Q` volume flow, `R` tube radius).
 - **Diffusion:** `D` from `Diff_set` in the start script, otherwise estimated from the molecular formula with Fuller's method (`kinetics/diff_coef.py`).
 - **Chemistry:** `P − L` from the chemical mechanism (rate coefficients may depend on T, p, M, O2, H2O, photolysis scaling `SUN`, lamp term `itProd`).
-- **Boundary conditions:** at the **wall** the concentration of every reactive species is 0 (the wall is a perfect sink — diffusion-limited wall loss); **constant species** (`const_comp`) are held fixed everywhere; at the **inlet** the `Init_comp` species are fixed (when `Init_set = 'on'`), all other reactive species enter with zero concentration; the **outlet** is open.
+- **Boundary conditions:** at the **wall** the concentration of every reactive species is 0 by default (the wall is a perfect sink — diffusion-limited wall loss); per-species uptake coefficients can be set instead ([section 5.7](#57-wall-uptake-per-species-v21)); **constant species** (`const_comp`) are held fixed everywhere; at the **inlet** the `Init_comp` species are fixed (when `Init_set = 'on'`), all other reactive species enter with zero concentration; the **outlet** is open.
 - **OH source:**
   - *point* — OH and HO2 are created in a short lamp region at the inlet: `[OH]₀ = [HO2]₀ = It · σ(H2O) · [H2O]`, with `It = Itx · Qx / Q` (lamp It product scaled to the actual flow) and σ(H2O, 185 nm) = 7.22×10⁻²⁰ cm²;
   - *continuous* — OH is produced along an illuminated section of length `Ll` by the mechanism reaction `H2O = OH + H` with first-order rate `Itx` (s⁻¹).
@@ -261,7 +267,7 @@ The model decides from `Rl`: **`Rl > 0` → continuous source, otherwise point s
 |---|---|---|
 | Physical picture | OH/HO2 formed in a short lamp region at the inlet, then react downstream (classic calibration) | OH produced along an illuminated section while the chemistry proceeds |
 | Geometry | `R1`, `L1` (+ `R2`, `L2`); **no `Rl`, `Ll`** | `Rl`, `Ll`, `Rgridl`, `Zgridl` + `R1`, `L1`, `R2`, `L2` |
-| `Itx` | lamp *It* product at `Qx` (photons cm⁻², e.g. `4.84e10`) | first-order rate coefficient of `H2O = OH + H` (s⁻¹, e.g. `1.9e-10`) |
+| `Itx` | lamp *It* product at `Qx` (photons cm⁻², e.g. `4.84e10`) | first-order rate coefficient of `H2O = OH + H` (s⁻¹, e.g. `5.53e-5`) |
 | Mechanism | – | must contain `% itProd(modelparams) : H2O = OH + H ;` |
 | `Init_comp`, `Init_set` | `['OH', 'HO2']`, `'on'` | OH not in `Init_comp`; `'on'` only for other inlet species (e.g. `['ISOP1OH2OOH']`) |
 | `model_mode` | `'flowtube1'` (or `'flowtube2'` with `dt × timesteps` ≈ 1 ms, Example 1b) | `'flowtube2'` |
@@ -323,7 +329,9 @@ Concentrations can be added or changed after `calculate_concentrations(modelpara
 
 ### 5.5 Photolysis scaling (SUN)
 
-Reactions written as `SUN*k` in the mechanism, e.g. `% SUN*5e-5: H2O2 = OH + OH;`, use `SUN = sun_a` from the start script. Leave `sun_a` out or set it to 0 to switch them off (Example 3); Example 4 uses `sun_a = 2e5`.
+Reactions written as `SUN*k` in the mechanism, e.g. `% SUN*5e-5: H2O2 = OH + OH;`, use `SUN = sun_a` from the start script. Leave `sun_a` out or set it to 0 to switch them off (Example 3). Example 4 uses the lamp mechanism below (v2.1; before: SUN mechanism with `sun_a = 2e5`).
+
+**Lamp photolysis (v2.1).** `input_mechanism/Isoprene/Wennberg/isoprene_reduced_plus_v5_LAMP.eqn` writes every photolysis rate as `itProd(modelparams)*M` instead of `SUN*k`: the rate follows the lamp OH production rate `Itx`, scaled by a species-specific factor `M` (estimated from the lamp emission lines and the absorption cross sections and quantum yields of the species or an analogue), and acts only in the illuminated section. This is the mechanism used in `paper_runs/`; there, switching this photolysis off or making it 100 times faster changes the simulated products by less than 1 % and 2 %, respectively (`paper_runs/cmds_photolysis_test.txt`).
 
 ### 5.6 Choosing grid, time step and convergence
 
@@ -336,6 +344,21 @@ Reactions written as `SUN*k` in the mechanism, e.g. `% SUN*5e-5: H2O2 = OH + OH;
 
 Slow, high-resolution runs of the continuous-source case (publication settings: `Rgrid = 60`, `Zgrid1 = Zgrid2 = 30`, `Zgridl = 10`, `dt = 5e-5`, `timesteps = 10000`, `inter_acc = 1e-5`) take hours to days — use a cluster ([section 8](#8-long-runs-restarts-and-hpc)). On the coarse grid of Example 4 OH and HO2 agree with that fine grid within ~5 %, oxidation products within ~10–40 %.
 
+### 5.7 Wall uptake per species (v2.1)
+
+By default every transported species is lost on its first contact with the wall. `modelparams.wall_uptake` sets uptake coefficients (gamma) instead; assign it after `calculate_concentrations(modelparams)` (it is a dictionary and must not go through the numeric conversion of `SimulationParams`):
+
+```python
+modelparams.wall_uptake = {'mode': 'single', 'gamma': 1.0,          # every species lost on contact ...
+                           'override': {'H2O2': 0.0}}                # ... except H2O2 (gamma 0: not lost)
+```
+
+- `{'mode': 'single', 'gamma': g}`: radicals keep gamma = 1, every closed-shell species gets g.
+- `{'mode': 'volatility', 'logCstar_max': x}`: closed-shell species with log10 C* (µg m⁻³, SIMPOL.1, `volatility_SIMPOL.csv` for the Wennberg mechanism) ≤ x stick, the others do not.
+- `'override'`: {species: gamma}, applied last; `'quartz'`: a second configuration for the wall of the lamp section.
+
+For gamma < 1 the wall obeys the partial-uptake (Robin) condition with the Motz–Wise correction (`Funcs/wall_uptake.py`). `run_Isoprene_SUN_v2.py --wall-sink-except C5H10O3 H2O2` sets every species to gamma = 1 except the species with these formulas.
+
 ## 6. Outputs
 
 Results go to `Export_files/<file_name without .csv>/`; file names encode the settings (grid, convergence, `dt`, `timesteps`, `Itx`, mode):
@@ -344,8 +367,8 @@ Results go to `Export_files/<file_name without .csv>/`; file names encode the se
 |---|---|
 | `*_allstage_final_results.csv` | **Main result:** outlet concentration (molecules cm⁻³) of every species (columns) for every stage (rows) |
 | `*_Stage_<j>_delta_keyspecforplot.csv` | Convergence history: time, relative change and outlet concentration of all species per iteration |
-| `*_Stage_<j>_endtube_profile_output.txt` | Full 2-D concentration field (all grid cells, all species) at convergence (last tube) |
-| `*_Stage_<j>_1st_tube_profile_output.txt` | Same for tube 1 (two-tube set-ups) |
+| `*_Stage_<j>_endtube_profile_output.txt.xz` | Full 2-D concentration field (all grid cells, all species) at convergence (last tube), xz-compressed since v2.1 |
+| `*_Stage_<j>_1st_tube_profile_output.txt.xz` | Same for tube 1 (two-tube set-ups) |
 | `*_params.csv` | All parameters of the run |
 | `warmstart_*`, `*checkpoint*` | Restart files (continuous source only, [section 8](#8-long-runs-restarts-and-hpc)) |
 
@@ -363,7 +386,7 @@ print(res[['OH', 'H2SO4']])                       # outlet concentrations per st
 # 2-D field of stage 0: array [radial index, axial index, species]
 prm = pd.read_csv(glob.glob(folder + '*params.csv')[0]).set_index('Parameter')['Value']
 grid = SimpleNamespace(Rgrid=int(prm['Rgrid']), Zgrid=int(prm['Zgrid']), comp_num=len(res.columns))
-c = read_output_profile(glob.glob(folder + '*Stage_0_endtube_profile_output.txt')[0], grid)
+c = read_output_profile(glob.glob(folder + '*Stage_0_endtube_profile_output.txt*')[0], grid)   # .txt or .txt.xz
 h2so4_outlet_profile = c[:, -1, list(res.columns).index('H2SO4')]
 ```
 
@@ -374,7 +397,7 @@ The outlet profile is not uniform (low at the wall, high in the centre), so it h
 - **`'mean'` (default)** — area-weighted average over the outlet cross-section. Each ring's concentration is weighted by its area.
 - **`'weighted'`** — flow-weighted average: each ring is weighted by its area **and** its local velocity, i.e. the amount of the species leaving the tube per unit time divided by the flow. This is what the Matlab-based calibration model computes.
 
-Our model defaults to the average concentration because the flow at the end of the tube is not laminar: only ~0.8 slpm is sampled into the mass spectrometer and the rest (typically 10–20 slpm, depending on the inlet system) goes to the exhaust, so the gas is mixed before it is sampled. The models assume perfectly laminar flow to the end, which may introduce errors in the quantification; the area average constrains the mass balance of the species before it enters the instrument. **Users can choose either method — both are supported.** For Example 1a (stage 1) the two methods give H2SO4 = 6.74×10⁷ (`'mean'`) and 8.43×10⁷ cm⁻³ (`'weighted'`, +25 %) — both identical to the original MARFORCE code; the methods typically differ by 10–25 %.
+Our model defaults to the average concentration because the flow at the end of the tube is not laminar: only ~0.8 slpm is sampled into the mass spectrometer and the rest (typically 10–20 slpm, depending on the inlet system) goes to the exhaust, so the gas is mixed before it is sampled. The models assume perfectly laminar flow to the end, which may introduce errors in the quantification; the area average constrains the mass balance of the species before it enters the instrument. **Users can choose either method — both are supported.** For Example 1a (stage 1) the two methods give H2SO4 = 6.56×10⁷ (`'mean'`) and 8.33×10⁷ cm⁻³ (`'weighted'`, +27 %); the methods typically differ by 10–30 %. (Before v2.1 both averages were about 3 % too high because of a misplaced radial grid in the averaging; see CHANGELOG.md.)
 
 ## 8. Long runs, restarts and HPC
 

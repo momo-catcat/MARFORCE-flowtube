@@ -10,7 +10,10 @@ def grid_para(modelparams):
             modelparams.R2 = modelparams.R1
 
         modelparams.dx[:, 0:modelparams.Zgridl, :] = (modelparams.Ll) / (modelparams.Zgridl-1)
-        modelparams.dx[:, modelparams.Zgridl:, :] = (modelparams.L1) / (modelparams.Zgrid1- 1)
+        # dark section: Zgrid1 nodes after the last lit node (x = Ll), so the
+        # spacing is L1/Zgrid1 and the last node sits at x = Ll + L1
+        # (L1/(Zgrid1-1) made the modelled dark tube one cell too long).
+        modelparams.dx[:, modelparams.Zgridl:, :] = (modelparams.L1) / modelparams.Zgrid1
         modelparams.dr = 2 * modelparams.Rl / (modelparams.Rgridl - 1)
     
     elif (modelparams.OHsource == 'point') and modelparams.two_tubes:

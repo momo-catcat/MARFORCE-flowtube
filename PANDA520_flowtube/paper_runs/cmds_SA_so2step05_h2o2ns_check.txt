@@ -1,0 +1,3 @@
+python run_SA_refit_v2.py 5.53e-5 --kd 2.05e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.249.csv --outdir SA_v5_SO2eff/so2_0.249_h2o2g0 --h2o2-gamma 0
+python run_SA_refit_v2.py 3.39e-5 --kd 1.95e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.383.csv --outdir SA_v5_SO2eff/so2_0.383_h2o2g0 --h2o2-gamma 0
+python run_SA_refit_v2.py 8.77e-5 --kd 2.04e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.184.csv --outdir SA_v5_SO2eff/so2_0.184_h2o2g0 --h2o2-gamma 0

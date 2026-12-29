@@ -174,6 +174,7 @@ def numba_batch_solve(Y, integ_step, packed_data, funcptr,
     N_cells = Y.shape[0]
     comp_num = Y.shape[1]
     Y_new = np.empty_like(Y)
+    ok = np.ones(N_cells, dtype=np.bool_)
     t_eval = np.array([0.0, integ_step])
 
     for i in prange(N_cells):
@@ -184,10 +185,9 @@ def numba_batch_solve(Y, integ_step, packed_data, funcptr,
         if success:
             Y_new[i] = usol[1]   # solution at t = integ_step
         else:
-            # Flag failure the same way ode_solv does (first element = -1e6)
             Y_new[i] = u0
-            Y_new[i, 0] = -1.0e6
-    return Y_new
+            ok[i] = False
+    return Y_new, ok
 
 
 # ── Module-level state (set once per run) ────────────────────────────────────
@@ -237,4 +237,18 @@ def solve_batch_numba(Y, integ_step, rrc):
     # Update reaction rate coefficients (the only part that changes each iter)
     update_rrc_in_packed(_packed_data, rrc, _off_rrc, _n_react)
 
-    return numba_batch_solve(Y, integ_step, _packed_data, _funcptr)
+    Y_new, ok = numba_batch_solve(Y, integ_step, _packed_data, _funcptr)
+    if not ok.all():
+        # LSODA failed in some cells: retry those with tighter tolerances.
+        # (Earlier versions wrote -1e6 into species 0 of a failed cell and
+        # carried on, which silently corrupted the run.)
+        bad = np.flatnonzero(~ok)
+        Y_retry, ok2 = numba_batch_solve(Y[bad].copy(), integ_step, _packed_data, _funcptr,
+                                         1e-6, 1e-3)
+        Y_new[bad] = Y_retry
+        if not ok2.all():
+            raise RuntimeError(f'LSODA failed in {int((~ok2).sum())} of {Y.shape[0]} cells '
+                               f'(chemistry step {integ_step:.3g} s) even after a retry')
+        print(f'  [numba_batch] LSODA retried {len(bad)} cell(s) with tighter tolerances',
+              flush=True)
+    return Y_new

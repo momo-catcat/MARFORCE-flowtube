@@ -1,0 +1,22 @@
+# 2026-12-17 SO2-trace refit (0.5 sccm step only, user): SO2 grid x Itx x kD; two parallel streams (A: kD 1.49e-11, B: kD 1.0e-11)
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.05.csv --outdir SA_v5_SO2eff/so2_0.05
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.1.csv --outdir SA_v5_SO2eff/so2_0.1
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.2.csv --outdir SA_v5_SO2eff/so2_0.2
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.35.csv --outdir SA_v5_SO2eff/so2_0.35
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.5.csv --outdir SA_v5_SO2eff/so2_0.5
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.05.csv --outdir SA_v5_SO2eff/so2_0.05
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.1.csv --outdir SA_v5_SO2eff/so2_0.1
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.2.csv --outdir SA_v5_SO2eff/so2_0.2
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.35.csv --outdir SA_v5_SO2eff/so2_0.35
+python run_SA_refit_v2.py 2.860e-5 4.5e-5 6.5e-5 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.5.csv --outdir SA_v5_SO2eff/so2_0.5
+# 2026-12-17 step 2 (user 'do it'): extend low-SO2 grid to Itx 8e-5, 1e-4 for the fit with c fixed by plateau = 0.5 sccm
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.05.csv --outdir SA_v5_SO2eff/so2_0.05
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.1.csv --outdir SA_v5_SO2eff/so2_0.1
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.2.csv --outdir SA_v5_SO2eff/so2_0.2
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.35.csv --outdir SA_v5_SO2eff/so2_0.35
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.488e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.5.csv --outdir SA_v5_SO2eff/so2_0.5
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.05.csv --outdir SA_v5_SO2eff/so2_0.05
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.1.csv --outdir SA_v5_SO2eff/so2_0.1
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.2.csv --outdir SA_v5_SO2eff/so2_0.2
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.35.csv --outdir SA_v5_SO2eff/so2_0.35
+python run_SA_refit_v2.py 8.0e-5 1.0e-4 --kd 1.0e-11 --kt 1.7e-11 --rgrid 60 --zgridl 10 --zgrid1 30 --zgrid2 30 --dt 5e-4 --input OH_it_production_SO2eff/so2_0.5.csv --outdir SA_v5_SO2eff/so2_0.5
