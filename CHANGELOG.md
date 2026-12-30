@@ -44,7 +44,9 @@ flow tube change; results of v2.0 should not be used.
 - **Example 4** (`Start_SetParam_Isoprene_continuousOH.py`): Itx = 5.53e-5 s-1 (fitted to an H2SO4
   formation experiment with v2.1) instead of 1.9e-10 s-1, which was an artefact of the v2.0 inlet error;
   lamp photolysis mechanism; input file with Q1 including the sample flow and Q2 = 22.4 slpm (the v2.0 input
-  had Q2 = 16 slpm, which v2.1 flags).
+  had Q2 = 16 slpm, which v2.1 flags). Chemistry and transport are now coupled every 0.01 s, as in the
+  paper runs (v2.0: 0.5 s, described as the publication setting; at 0.5 s OH and the products are
+  underestimated by about an order of magnitude); convergence is tested per 0.1 s of model time.
 - New mechanism `isoprene_reduced_plus_v5_LAMP.eqn`: photolysis rates tied to the lamp OH production rate
   (`itProd * M`) instead of `SUN * k`; `volatility_SIMPOL.csv` for the volatility wall-uptake mode.
 - `paper_runs/` with `run_Isoprene_SUN_v2.py`, `run_SA_refit_v2.py`, command files, inputs and a Slurm

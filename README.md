@@ -115,7 +115,7 @@ Each flow-tube example simulates **two experiment stages** (two rows of its inpu
 | 1b | `Start_SetParam_SA_calibration_ODE.py` | same as 1a | point | `flowtube2` (ODE) | 80 × 40 | ~0.7 min |
 | 2 | `Start_SetParam_HOI_calibration.py` | HOI calibration, 0.78 cm (41 cm) + 1.04 cm (58.5 cm) sections | point | `flowtube1` | 80 × (20 + 20) | ~3 min |
 | 3 | `Start_SetParam_Isoprene_box.py` | isoprene oxidation, chamber-like box | held constant | `box` | – | ~0.5 min |
-| 4 | `Start_SetParam_Isoprene_continuousOH.py` | isoprene oxidation, lamp section + two tubes with Y-piece, lamp photolysis, 100 ppb CO | continuous | `flowtube2` | 14 × (6 + 10 + 10) | ~4 min |
+| 4 | `Start_SetParam_Isoprene_continuousOH.py` | isoprene oxidation, lamp section + two tubes with Y-piece, lamp photolysis, 100 ppb CO | continuous | `flowtube2` | 14 × (6 + 10 + 10) | ~11 min |
 | 5 | `Start_SetParam_kinetic_test.py` | transport test: H2SO4 through a 1 m tube without chemistry, compared with Gormley–Kennedy | – | `kinetic` | 80 × 40 | ~0.5 min |
 
 \*Laptop with 10 CPU cores.
@@ -128,7 +128,7 @@ Each flow-tube example simulates **two experiment stages** (two rows of its inpu
 | 1b SA, ODE | H2SO4 = 6.56×10⁷ | H2SO4 = 3.14×10⁷ |
 | 2 HOI | HOI = 6.60×10⁶ | HOI = 8.37×10⁶ |
 | 3 Isoprene box | IDHDP = 2.80×10⁹ | – (box mode runs one stage) |
-| 4 Isoprene continuous OH | IDHDP = 7.17×10⁵, OH = 5.17×10⁷ | IDHDP = 8.82×10⁵, OH = 7.16×10⁷ |
+| 4 Isoprene continuous OH | IDHDP = 3.03×10⁶, OH = 5.96×10⁸ | IDHDP = 5.78×10⁶, OH = 5.77×10⁸ |
 | 5 Transport test (`'weighted'`) | H2SO4 penetration 0.646 (Gormley–Kennedy 0.645, +0.2 %) at 22.5 slpm | 0.452 (0.449, +0.6 %) at 10 slpm |
 
 ### 3.1 Which SA calibration example should I use? (1a vs 1b)
@@ -342,7 +342,7 @@ Reactions written as `SUN*k` in the mechanism, e.g. `% SUN*5e-5: H2O2 = OH + OH;
    - Check: halving `dt` must not change the result. `NaN` means `dt` is too large.
 3. **Convergence:** `inter_acc` is the relative change of `key_spe_for_plot` between iterations. Use 1e-4 or smaller for calibrations; one iteration (`dt × timesteps`) should be at least about one residence time for `flowtube1`.
 
-Slow, high-resolution runs of the continuous-source case (publication settings: `Rgrid = 60`, `Zgrid1 = Zgrid2 = 30`, `Zgridl = 10`, `dt = 5e-5`, `timesteps = 10000`, `inter_acc = 1e-5`) take hours to days — use a cluster ([section 8](#8-long-runs-restarts-and-hpc)). On the coarse grid of Example 4 OH and HO2 agree with that fine grid within ~5 %, oxidation products within ~10–40 %.
+Slow, high-resolution runs of the continuous-source case (settings of the paper runs in `paper_runs/`: `Rgrid = 60`, `Zgridl = 10`, `Zgrid1 = Zgrid2 = 30`, transport `dt = 2.5e-4` s and `timesteps = 40`, i.e. chemistry and transport coupled every 0.01 s, converged when the outlet changes by less than 1e-5 per 0.1 s of model time) take hours to days — use a cluster ([section 8](#8-long-runs-restarts-and-hpc)). On the coarse grid of Example 4 (same 0.01 s coupling) OH and HO2 agree with these paper runs within ~25 % and ~5 %, the oxidation products within ~15 %; 1,2-ISOPOOH and IEPOX are lower because the example treats every species as lost on the wall, whereas the paper runs do not for C5H10O3 and H2O2.
 
 ### 5.7 Wall uptake per species (v2.1)
 
