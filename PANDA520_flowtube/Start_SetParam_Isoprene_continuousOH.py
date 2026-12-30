@@ -91,10 +91,12 @@ modelparams = SimulationParams(
                                 # solver, so dt only has to keep diffusion/advection stable:
                                 # dt < dr^2 / (2 D) and dt < dx / u_max. Finer grids need smaller dt
                                 # (R = 60 used dt = 5e-5). NaN in the output = dt too large.
-    timesteps = 250,            # Transport steps per iteration; chemistry and transport alternate every
-                                # dt * timesteps = 0.5 s (same interval as the publication runs)
-    inter_acc = 1e-3,           # Converged when IDHDP at the outlet changes by < 0.1 % between iterations
-                                # (publication runs: 1e-5)
+    timesteps = 5,              # Transport steps per iteration: chemistry and transport alternate every
+                                # dt * timesteps = 0.01 s, the interval of the paper runs (paper_runs/).
+                                # Do not lengthen it: at 0.5 s (comparable to the ~1 s residence time)
+                                # OH and the products are underestimated by an order of magnitude.
+    inter_acc = 1e-4,           # Converged when IDHDP at the outlet changes by < 0.01 % ...
+    converge_dt = 0.1,          # ... per 0.1 s of model time (paper runs: 1e-5 per 0.1 s)
     fix_timstep = 2,            # Minimum number of iterations before convergence is accepted
     num_plot = 5,               # Print progress / update the plots every 5 iterations
 
